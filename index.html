@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>R K Fitness Studio · Elevate Your Fitness</title>
+  <meta name="description" content="R K Fitness Studio Baidyabati – premium gym with certified trainers, heavy machinery, 4.6★ rating. Claim your free trial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgDark: '#000000',
+            surface: '#0b0b0b',
+            card: '#141414',
+            borderDark: '#1f1f1f',
+            muted: '#a0a0a0',
+            white: '#fafafa',
+            accent: '#f97316',     // electric orange
+            accentDk: '#ea580c',
+            accentGlow: 'rgba(249, 115, 22, 0.4)',
+          },
+          fontFamily: {
+            display: ['Oswald', 'Impact', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            accent: '0 20px 60px -15px rgba(249, 115, 22, 0.6)',
+            elevated: '0 30px 80px -30px rgba(0,0,0,0.9)',
+          },
+          backgroundImage: {
+            'gradient-accent': 'linear-gradient(135deg, #f97316, #ea580c)',
+            'gradient-hero': 'linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.85) 70%, #000000 100%)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #000000; color: #fafafa; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: 'Oswald', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+    .hero-bg {
+      background-image:
+        linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.9) 65%, #000000 100%),
+        url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center 30%;
+    }
+    .text-gradient-accent {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .glow-border { box-shadow: 0 0 0 1px rgba(249,115,22,0.3), 0 0 30px -10px rgba(249,115,22,0.15); }
+    .card-hover { transition: all 0.3s cubic-bezier(0.2, 0, 0, 1); }
+    .card-hover:hover { transform: translateY(-8px) scale(1.01); border-color: #f97316; box-shadow: 0 20px 50px -20px rgba(249,115,22,0.5); }
+    .btn-accent { background: linear-gradient(135deg, #f97316, #ea580c); box-shadow: 0 8px 30px -10px rgba(249,115,22,0.6); transition: all 0.2s; }
+    .btn-accent:hover { transform: scale(1.03); box-shadow: 0 12px 40px -8px rgba(249,115,22,0.8); }
+    .btn-outline-accent { border: 1.5px solid #f97316; color: #fafafa; transition: all 0.2s; }
+    .btn-outline-accent:hover { background: #f97316; color: #000000; }
+    .star-gold { color: #facc15; }
+    .bg-accent-soft { background: rgba(249, 115, 22, 0.08); }
+    .border-accent-soft { border-color: rgba(249, 115, 22, 0.25); }
+    .pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.5); }
+      80% { box-shadow: 0 0 0 12px rgba(249, 115, 22, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    }
+    .map-container iframe {
+      filter: grayscale(0.3) invert(0.05) contrast(1.05);
+      border-radius: 12px;
+    }
+    .scroll-top {
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+    .scroll-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .ribbon {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+    }
+  </style>
+</head>
+<body class="bg-bgDark text-white">
+
+<!-- Sticky Navbar -->
+<header class="sticky top-0 z-50 border-b border-borderDark/70 bg-bgDark/90 backdrop-blur-2xl">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <a href="#top" class="flex items-center gap-2 shrink-0">
+      <span class="grid h-9 w-9 place-items-center rounded-md bg-gradient-accent shadow-accent">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>
+      </span>
+      <span class="font-display text-lg font-bold tracking-wider sm:text-xl">R K <span class="text-accent">FITNESS</span></span>
+    </a>
+
+    <!-- Desktop nav + CTA -->
+    <div class="hidden md:flex items-center gap-6">
+      <nav class="flex items-center gap-5 text-sm font-medium text-muted">
+        <a href="#top" class="hover:text-accent transition">Home</a>
+        <a href="#services" class="hover:text-accent transition">Services</a>
+        <a href="#pricing" class="hover:text-accent transition">Pricing</a>
+        <a href="#contact" class="hover:text-accent transition">Contact</a>
+      </nav>
+      <a href="tel:+9109830019942" class="btn-accent inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-accent transition-all hover:scale-105 pulse-ring">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Now
+      </a>
+    </div>
+
+    <!-- Mobile hamburger + CTA -->
+    <div class="flex md:hidden items-center gap-2">
+      <a href="tel:+9109830019942" class="btn-accent inline-flex items-center gap-1 rounded-md px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white shadow-accent transition-all hover:scale-105">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call
+      </a>
+      <button id="mobileMenuBtn" class="grid h-9 w-9 place-items-center rounded-md border border-borderDark text-muted hover:text-accent transition" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile nav dropdown -->
+  <div id="mobileNav" class="md:hidden hidden border-t border-borderDark bg-bgDark/95 px-4 py-4">
+    <nav class="flex flex-col gap-3 text-sm font-medium text-muted">
+      <a href="#top" class="hover:text-accent transition py-1">Home</a>
+      <a href="#services" class="hover:text-accent transition py-1">Services</a>
+      <a href="#pricing" class="hover:text-accent transition py-1">Pricing</a>
+      <a href="#contact" class="hover:text-accent transition py-1">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="top" class="hero-bg relative isolate overflow-hidden">
+    <div class="mx-auto flex min-h-[90vh] max-w-6xl flex-col justify-center px-4 py-20 sm:px-6 sm:py-28">
+      <div class="inline-flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-accent backdrop-blur-sm">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
+        PREMIUM FITNESS · BAIDYABATI
+      </div>
+      <h1 class="mt-5 max-w-3xl text-4xl font-bold leading-[1.05] sm:text-6xl md:text-7xl">
+        Elevate Your <span class="text-gradient-accent">Fitness</span> at R K Fitness Studio
+      </h1>
+      <p class="mt-4 max-w-xl text-base text-muted sm:text-lg">
+        Premium coaching. Heavy iron. Spacious 2nd & 3rd floor facility. Train at Baidyabati’s most elite gym.
+      </p>
+      <!-- 4.6 stars + reviews -->
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-1" aria-label="4.6 out of 5 stars">
+          <span class="star-gold text-lg">★★★★★</span>
+          <span class="text-sm font-bold text-white">4.6</span>
+        </div>
+        <span class="text-sm text-muted">· 288+ Google Reviews</span>
+        <span class="hidden sm:inline-block h-4 w-px bg-borderDark"></span>
+        <span class="text-xs font-medium uppercase tracking-wider text-accent">Trusted by athletes</span>
+      </div>
+
+      <!-- Floor Badge -->
+      <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent backdrop-blur-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="2" y1="8" x2="22" y2="8"/><line x1="2" y1="16" x2="22" y2="16"/><line x1="8" y1="2" x2="8" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/></svg>
+        Spacious 2nd & 3rd Floor Training Facility
+      </div>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="https://wa.me/9109830019942?text=Hi%20R%20K%20Fitness%20Studio%2C%20I%20want%20to%20book%20a%20free%201-day%20trial." target="_blank" rel="noopener" class="btn-accent inline-flex items-center justify-center gap-2 rounded-md px-7 py-4 text-sm font-bold uppercase tracking-wider text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Book a Free 1-Day Trial
+        </a>
+        <a href="tel:+9109830019942" class="btn-outline-accent inline-flex items-center justify-center gap-2 rounded-md px-6 py-4 text-sm font-bold uppercase tracking-wider">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          098300 19942
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Features Grid -->
+  <section id="services" class="border-t border-borderDark/60 bg-bgDark py-20 sm:py-28">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.25em] text-accent">Premium Amenities</p>
+        <h2 class="mt-3 text-3xl font-bold sm:text-5xl">Built for champions.</h2>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="card-hover group relative overflow-hidden rounded-xl border border-borderDark bg-card p-7">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-accent opacity-0 transition-opacity group-hover:opacity-100"></div>
+          <div class="grid h-12 w-12 place-items-center rounded-lg bg-accent/10 text-accent ring-1 ring-accent/30">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="mt-5 text-xl font-bold">Certified Personal Trainers</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">Expert coaches in strength, hypertrophy & fat loss science.</p>
+        </div>
+        <div class="card-hover group relative overflow-hidden rounded-xl border border-borderDark bg-card p-7">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-accent opacity-0 transition-opacity group-hover:opacity-100"></div>
+          <div class="grid h-12 w-12 place-items-center rounded-lg bg-accent/10 text-accent ring-1 ring-accent/30">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>
+          </div>
+          <h3 class="mt-5 text-xl font-bold">Heavy Strength Machinery</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">Commercial-grade racks, plate-loaded stations & cables.</p>
+        </div>
+        <div class="card-hover group relative overflow-hidden rounded-xl border border-borderDark bg-card p-7">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-accent opacity-0 transition-opacity group-hover:opacity-100"></div>
+          <div class="grid h-12 w-12 place-items-center rounded-lg bg-accent/10 text-accent ring-1 ring-accent/30">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9-4-18-3 9H2"/></svg>
+          </div>
+          <h3 class="mt-5 text-xl font-bold">Cardio Zone</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">Treadmills, cycles, rowers & elliptical machines.</p>
+        </div>
+        <div class="card-hover group relative overflow-hidden rounded-xl border border-borderDark bg-card p-7">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-accent opacity-0 transition-opacity group-hover:opacity-100"></div>
+          <div class="grid h-12 w-12 place-items-center rounded-lg bg-accent/10 text-accent ring-1 ring-accent/30">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="mt-5 text-xl font-bold">Flexible Operating Hours</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">Early morning to late night, 6 days a week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="border-t border-borderDark/60 bg-surface py-20 sm:py-28">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.25em] text-accent">Membership</p>
+        <h2 class="mt-3 text-3xl font-bold sm:text-5xl">Choose your plan.</h2>
+        <p class="mt-4 text-sm text-muted sm:text-base">No hidden fees. Flexible terms.</p>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Monthly -->
+        <div class="card-hover flex flex-col rounded-xl border border-borderDark bg-card p-7 transition-all hover:border-accent hover:shadow-accent">
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Flexible</div>
+          <h3 class="mt-2 text-2xl font-bold">Monthly</h3>
+          <div class="mt-4 flex items-baseline gap-1"><span class="text-xl font-bold text-accent">₹</span><span class="text-5xl font-bold">1,500</span><span class="text-sm text-muted">/ month</span></div>
+          <ul class="mt-6 space-y-3">
+            <li class="flex items-start gap-2 text-sm text-muted"><svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Full gym access</span></li>
+            <li class="flex items-start gap-2 text-sm text-muted"><svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Locker & shower</span></li>
+            <li class="flex items-start gap-2 text-sm text-muted"><svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>1 free session</span></li>
+          </ul>
+          <a href="https://wa.me/9109830019942?text=Hi%20R%20K%20Fitness%20Studio%2C%20I%20want%20to%20enroll%20in%20the%20Monthly%20plan." target="_blank" rel="noopener" class="mt-8 btn-outline-accent inline-flex items-center justify-center rounded-md px-4 py-3 text-xs font-bold uppercase tracking-wider">Join Monthly</a>
+        </div>
+        <!-- Quarterly (Most Popular) -->
+        <div class="card-hover relative flex flex-col rounded-xl border-2 border-accent bg-card p-7 shadow-accent transition-all hover:shadow-2xl">
+          <div class="ribbon absolute -right-px top-5 px-4 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Most Popular</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">🔥 Save ₹900</div>
+          <h3 class="mt-2 text-2xl font-bold">Quarterly</h3>
+          <div class="mt-4 flex items-baseline gap-1"><span class="text-xl font-bold text-accent">₹</span><span class="text-5xl font-bold">3,600</span><span class="text-sm text-muted">/ 3 months</span></div>
+          <ul class="mt-6 space-y-3">
+            <li class="flex items-start gap-2 text-sm text-muted"><svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Everything in Monthly</span></li>
+            <li class="flex items-start gap-2 text-sm text-muted"><svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Diet consultation</span></li>
+            <li class="flex items-start gap-2 text-sm text-muted"><svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Save ₹900 vs monthly</span></li>
+          </ul>
+          <a href="https://wa.me/9109830019942?text=Hi%20R%20K%20Fitness%20Studio%2C%20I%20want%20to%20enroll%20in%20the%20Quarterly%20plan." target="_blank" rel="noopener" class="mt-8 btn-accent inline-flex items-center justify-center rounded-md px-4 py-3 text-xs font-bold uppercase tracking-wider text-white">Join Quarterly</a>
+        </div>
+        <!-- Annual -->
+        <div class="card-hover flex flex-col rounded-xl border border-borderDark bg-card p-7 transition-all hover:border-accent hover:shadow-accent">
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Best Value</div>
+          <h3 class="mt-2 text-2xl font-bold">Annual</h3>
+          <div class="mt-4 flex items-baseline gap-1"><span class="text-xl font-bold text-accent">₹</span><span class="text-5xl font-bold">11,500</span><span class="text-sm text-muted">/ year</span></div>
+          <ul class="mt-6 space-y-3">
+            <li class="flex items-start gap-2 text-sm text-muted"><svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Everything in Quarterly</span></li>
+            <li class="flex items-start gap-2 text-sm text-muted"><svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Free supplement kit</span></li>
+            <li class="flex items-start gap-2 text-sm text-muted"><svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Personal training review</span></li>
+          </ul>
+          <a href="https://wa.me/9109830019942?text=Hi%20R%20K%20Fitness%20Studio%2C%20I%20want%20to%20enroll%20in%20the%20Annual%20plan." target="_blank" rel="noopener" class="mt-8 btn-outline-accent inline-flex items-center justify-center rounded-md px-4 py-3 text-xs font-bold uppercase tracking-wider">Join Annual</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Hook Banner -->
+  <section class="border-y border-accent/40 bg-gradient-accent py-14 sm:py-20">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-6">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          Free Community
+        </div>
+        <h2 class="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">Join Our Telegram Channel for Daily Fitness Tips, Workout Routines, and Exclusive Membership Discounts!</h2>
+        <p class="mt-2 text-sm text-white/80 sm:text-base">Get daily workouts, nutrition hacks, and member-only offers.</p>
+      </div>
+      <a href="https://t.me/rkfitness" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-md bg-white/10 px-6 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-elevated transition-all hover:scale-105 hover:bg-white/20 backdrop-blur-sm" style="background: rgba(255,255,255,0.12);">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        Join Channel
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- Footer + Map -->
+<footer id="contact" class="border-t border-borderDark bg-bgDark py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="grid h-9 w-9 place-items-center rounded-md bg-gradient-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>
+          </span>
+          <span class="font-display text-xl font-bold tracking-wider">R K <span class="text-accent">FITNESS</span></span>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-muted">Baidyabati's premium fitness destination. 4.6★ rated by 288+ members.</p>
+        <div class="mt-5 flex gap-2">
+          <a href="https://wa.me/9109830019942" target="_blank" rel="noopener" aria-label="WhatsApp" class="grid h-10 w-10 place-items-center rounded-md border border-borderDark bg-card text-muted transition-colors hover:border-accent hover:text-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          </a>
+          <a href="mailto:info@rkfitness.com" aria-label="Email" class="grid h-10 w-10 place-items-center rounded-md border border-borderDark bg-card text-muted transition-colors hover:border-accent hover:text-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-accent">Visit Us</h4>
+        <div class="mt-4 flex items-start gap-3 text-sm text-muted">
+          <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>233/3 G T ROAD, BIRAJ KUTIR RAAJOTOK Marriage Hall, 2ND & 3RD FLOOR, Baidyabati, WB 712222</span>
+        </div>
+        <a href="tel:+9109830019942" class="mt-3 flex items-start gap-3 text-sm text-muted transition-colors hover:text-accent">
+          <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>098300 19942</span>
+        </a>
+        <a href="mailto:info@rkfitness.com" class="mt-2 flex items-start gap-3 text-sm text-muted transition-colors hover:text-accent">
+          <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>info@rkfitness.com</span>
+        </a>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-accent">Hours</h4>
+        <ul class="mt-4 space-y-2 text-sm text-muted">
+          <li class="flex justify-between gap-4"><span>Mon – Sat</span><span class="text-white">5:00 AM – 10:00 PM</span></li>
+          <li class="flex justify-between gap-4"><span>Sunday</span><span class="text-white">6:00 AM – 12:00 PM</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Google Map -->
+    <div class="mt-12 border-t border-borderDark pt-8">
+      <h4 class="text-sm font-bold uppercase tracking-wider text-accent mb-4">Find Us on Map</h4>
+      <div class="map-container overflow-hidden rounded-xl border border-borderDark shadow-elevated">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3681.3083284883187!2d88.327073!3d22.669958!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f89e8b5e8b5e8b%3A0x8b5e8b5e8b5e8b5e!2s233%2F3%2C%20G.T.%20Road%2C%20Baidyabati%2C%20West%20Bengal%20712222!5e0!3m2!1sen!2sin!4v1700000000000"
+          width="100%"
+          height="260"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="R K Fitness Studio Location"
+        ></iframe>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>233/3 G T ROAD, BIRAJ KUTIR RAAJOTOK Marriage Hall, 2ND & 3RD FLOOR</span>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=233%2F3+G.T.+Road+Baidyabati+West+Bengal+712222" target="_blank" rel="noopener" class="text-accent hover:underline ml-auto font-semibold text-xs">Get Directions →</a>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-borderDark pt-6 text-xs text-muted sm:flex-row sm:items-center">
+      <span>© 2026 R K FITNESS STUDIO. All rights reserved.</span>
+      <span class="flex items-center gap-1">🔥 Elevate your fitness.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button id="scrollTopBtn" class="scroll-top fixed bottom-24 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-accent text-black shadow-accent transition-all hover:scale-110 sm:bottom-28 sm:right-6" aria-label="Scroll to top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- Floating Actions -->
+<div class="fixed bottom-4 right-4 z-40 flex flex-col gap-3 sm:bottom-6 sm:right-6">
+  <a href="https://wa.me/9109830019942?text=Hi%20R%20K%20Fitness%20Studio%2C%20I%20need%20more%20info." target="_blank" rel="noopener" aria-label="WhatsApp" class="grid h-14 w-14 place-items-center rounded-full bg-[#25d366] text-white shadow-elevated transition-all hover:scale-110">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </a>
+  <a href="tel:+9109830019942" aria-label="Call R K Fitness Studio" class="grid h-14 w-14 place-items-center rounded-full bg-gradient-accent text-black shadow-accent transition-all hover:scale-110">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+</div>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+    });
+  }
+
+  // Scroll to top button
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      scrollBtn.classList.add('visible');
+    } else {
+      scrollBtn.classList.remove('visible');
+    }
+  });
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Close mobile nav on link click
+  document.querySelectorAll('#mobileNav a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.add('hidden');
+    });
+  });
+</script>
+</body>
+</html>
